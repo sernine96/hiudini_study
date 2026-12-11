@@ -1,0 +1,49 @@
+﻿영문	한국어 표기	뜻·주의점
+USD	USD / 씬 기술 프레임워크	Universal Scene Description
+Solaris	Solaris	Houdini의 USD 작업 도구 모음
+LOP	LOP	USD 씬 구성·편집 노드 컨텍스트
+SOP	SOP	지오메트리 처리 컨텍스트
+stage	스테이지	레이어 구성 결과로 얻는 USD 씬
+prim	프림	USD 씬 그래프의 요소
+primitive (SOP)	프리미티브	SOP 지오메트리의 구성 요소
+primvar	프림바	프림에 연결되는 보간 가능한 데이터
+attribute	어트리뷰트	데이터 속성; 모든 속성이 프림바는 아님
+scene graph	씬 그래프	씬의 계층 구조
+scene assembly	씬 구성	에셋·조명·카메라 등을 배치·조합
+composition (USD)	구성·합성	USD 레이어와 구성 관계 평가
+compositing	이미지 합성	렌더 결과·패스를 조합
+layer	레이어	씬 기술을 담는 작업·저장 단위
+sublayer	서브레이어	레이어 스택을 구성하는 관계
+reference	레퍼런스 / 참조	다른 씬 기술을 가져오는 구성 관계
+payload	페이로드	선택적으로 로드하는 구성 관계
+opinion	의견 / 기록된 값	레이어에 기록한 값·메타데이터 등
+override	오버라이드	더 강한 의견으로 기존 결과 변경
+variant / variant set	배리언트 / 배리언트 세트	선택지 / 선택지 묶음
+instance / instancing	인스턴스 / 인스턴싱	공통 원본을 공유하는 반복 배치
+prototype	프로토타입	인스턴스의 공통 원본
+proxy	프록시	가벼운 표시·대체 데이터
+geometry	지오메트리	형상 데이터
+material / shader	머티리얼 / 셰이더	재질 기술 / 셰이딩 계산
+MaterialX	MaterialX	머티리얼·셰이딩 네트워크 교환 표준
+binding	바인딩 / 연결	머티리얼 등을 대상에 연결
+base color	베이스 컬러	표면의 기본색
+roughness	러프니스	반사의 퍼짐을 제어
+displacement	디스플레이스먼트	표면 변형
+normal	노멀 / 법선	표면의 방향
+UV	UV	텍스처 좌표
+noise / nosie	노이즈	절차적 패턴 또는 렌더 노이즈; 소음 아님
+Worley Noise	Worley 노이즈	셀 기반 절차적 노이즈
+denoise / denoiser	디노이즈 / 디노이저	이미지 노이즈 완화 처리 / 도구
+object / world space	오브젝트 / 월드 공간	물체 기준 / 씬 전역 기준 좌표
+motion / velocity blur	모션 블러 / 속도 기반 모션 블러	움직임의 시간적 표현
+depth of field	피사계 심도	초점이 맞아 보이는 거리 범위
+volume / density	볼륨 / 밀도	체적 데이터 / 밀도 필드
+VDF / EDF	볼륨 / 발광 분포 함수	산란·흡수 / 발광 기술
+AOV	AOV / 별도 출력 패스	렌더 결과의 추가 출력
+LPE / LPE tag	LPE / LPE 태그	빛의 경로 표현식 / 식별 태그
+Beauty pass	뷰티 패스	최종 색상에 해당하는 대표 결과
+Cryptomatte	Cryptomatte	선택 마스크 출력
+Karma CPU / XPU	Karma CPU / XPU	렌더 엔진 모드
+NVIDIA OptiX	NVIDIA OptiX	강의의 디노이저 명칭
+Light Mixer	라이트 믹서	여러 조명 파라미터 조정
+snapshot / lookdev	스냅샷 / 룩뎁	상태 비교 / 외관 개발

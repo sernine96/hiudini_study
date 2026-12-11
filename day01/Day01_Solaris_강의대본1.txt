@@ -1,0 +1,113 @@
+Day01. Interface 강의 대본
+1. 오프닝
+안녕하세요. 지난 오리엔테이션에 이어 오늘은 여덟 번의 스터디 중 첫 시간인 Interface를 진행하겠습니다.
+
+오늘은 Houdini Solaris에서 작업할 때 자주 오가게 될 화면을 같이 볼 거예요. 구랑 박스를 가지고 노드를 연결해 보고, 마지막에는 박스를 옮긴 결과가 Solaris에서 어떻게 보이는지까지 확인해 보겠습니다.
+
+먼저 마야에서 익숙한 화면을 떠올려 볼게요. Outliner에서 오브젝트를 고르고, Viewport에서 모양을 보고, Attribute Editor에서 값을 바꾸죠?
+
+후디니에서는 Network Editor에서 노드를 만들고 연결해요. 노드를 선택하면 Parameter Editor에서 값을 바꿀 수 있고, Scene View에서 결과를 확인할 수 있습니다. 오늘은 이 세 창을 왔다 갔다 하면서 실습해 볼게요.
+2. /obj에서 Geometry 노드 안으로 들어가기
+[실습 파일을 열고 /obj를 가리킨다.]
+
+지금 파일을 열면 위쪽에 /obj라고 보이죠? 여기는 후디니의 오브젝트 레벨입니다. 지금 보이는 건 후디니에서 전통적으로 사용해 온 방식으로 구성한 간단한 씬이에요.
+
+마야에서 Outliner를 열어서 작업할 오브젝트를 찾듯이, 여기서는 Network Editor에서 작업할 오브젝트를 찾아볼게요. 여기 day01_mesh라는 Geometry 오브젝트가 있죠? 이 안에 오늘 작업할 구랑 박스가 들어 있습니다.
+
+노드를 더블클릭해서 들어가 볼게요. 네트워크 에디터에 마우스를 두고 I를 눌러도 들어갈 수 있고, U를 누르면 한 단계 위로 나올 수 있어요.
+
+[day01_mesh 안으로 들어가 Box와 Sphere를 가리킨다.]
+
+안으로 들어오니까 Box랑 Sphere 노드가 보이죠? 지금도 같은 Network Editor를 보고 있고, 이제는 Geometry 오브젝트 안쪽에 들어와 있습니다. 여기서 형상을 만들고 수정하는 노드를 연결해요. 그래서 이 공간을 SOP 네트워크라고 부릅니다.
+
+마야에서 모델에 작업을 하면 히스토리가 쌓이죠? 후디니에서는 어떤 작업을 어떤 순서로 했는지 여기 연결된 노드로 볼 수 있어요. 예를 들어 뷰포트에서 포인트를 선택해서 움직이면, 이렇게 아래에 Edit 노드가 생기는 것도 볼 수 있습니다.
+
+[포인트를 움직여 Edit 노드를 보여준 뒤 실행 취소한다.]
+3. 노드 선택과 Display Flag
+[Box 뒤의 Transform 노드를 선택하고 Display Flag는 Box에 둔다.]
+
+이번에는 박스를 오른쪽으로 옮겨 볼게요. Transform 노드를 선택하면 Parameter Editor에서 Translate 값을 바꿀 수 있습니다.
+
+[Translate X를 바꾼다.]
+
+값은 바꿨는데, 지금 뷰포트에서는 박스가 그대로 있죠? 여기 Box 노드 오른쪽에 달려 있는 파란 표시를 볼게요. 이게 Display Flag입니다. 뷰포트에서 어느 노드의 결과를 보여줄지 정해요.
+
+[파란 플래그를 Transform으로 옮긴다.]
+
+이제 플래그를 Transform으로 옮기니까 박스가 움직인 결과가 보이죠? 노드를 클릭하면 그 노드의 설정을 보고, 파란 플래그를 켜면 그 노드의 결과를 봅니다. 실습하면서 값은 바꿨는데 뷰포트가 그대로라면, 파란 플래그가 어디에 있는지 한 번 확인해 보시면 돼요.
+4. UV Texture와 Geometry Spreadsheet
+[Box와 Transform 사이에 UV Texture를 연결한다.]
+
+이제 박스에 UV를 만들어 볼게요. 네트워크 에디터에서 Tab을 누르고 UV를 쳐볼까요? UV 관련 노드가 여러 개 나오는데, 오늘은 UV Texture를 사용하겠습니다.
+
+노드를 선택하면 Parameter Editor에 설정이 보입니다. 마야에서 Attribute Editor를 열어서 값을 바꾸는 것처럼, 여기서 이 노드가 어떻게 동작할지 설정할 수 있어요.
+
+여기 UV Attribute에 uv라고 써 있죠? 이게 지금 만들 UV 속성의 이름이에요. Texture Type은 어떤 방식으로 UV를 만들지 정하는 옵션이고, 오늘은 Face로 두겠습니다. Attribute Class는 만든 UV를 어디에 저장할지 정하는 옵션이에요. 지금은 Vertex로 두고, 실제로 어디에 들어갔는지 확인해 볼게요.
+
+[UV Texture 노드를 선택하고 Geometry Spreadsheet를 연다.]
+
+이 창은 Geometry Spreadsheet입니다. 뷰포트에서 모델의 모양을 봤다면, 여기서는 그 노드가 만들어 낸 데이터를 표로 볼 수 있어요.
+
+먼저 Points 탭을 보면 P가 있죠? 각 점의 3D 위치입니다. 이제 Vertices 탭으로 바꿔 볼게요. 여기에는 uv가 있죠? 아까 Attribute Class를 Vertex로 설정했기 때문에, UV가 이렇게 각 면의 코너에 들어가 있어요.
+
+박스에서 두 면이 만나는 꼭짓점 하나를 볼게요. 두 면이 같은 Point를 공유해도, 면마다 자기 코너인 Vertex가 있어요. 그래서 같은 위치에서도 면마다 다른 UV 값을 가질 수 있습니다.
+
+[네 탭을 가리킨다.]
+
+여기 있는 탭들은 어떤 단위로 데이터를 볼지 고르는 거예요. Points는 점 하나씩, Vertices는 면의 코너 하나씩, Primitives는 지금 박스에서는 면 하나씩 보여줍니다. Detail은 지오메트리 전체에 한 번만 들어가는 값을 볼 때 사용해요.
+5. Name으로 박스에 이름 붙이기
+[Transform 뒤에 Name 노드를 연결한다.]
+
+이번에는 이 박스에 name이라는 속성을 추가해 볼게요. Name 노드를 만들고, Attribute는 name으로 두겠습니다. 그리고 Name 칸에는 box라고 쓸게요.
+
+여기 Class가 Primitive로 되어 있죠? 아까 uv는 Vertex에 저장해서 Vertices 탭에서 확인했어요. 그럼 이번 name은 어느 탭에서 확인하면 될까요?
+
+[잠깐 기다렸다가 Primitives 탭을 연다.]
+
+네, Primitives 탭을 보면 됩니다. 지금 이 박스는 폴리곤 면이 6개라서 6줄이 보이고, 각 줄의 name에 똑같이 box가 들어가 있죠? 잠시 후 Solaris로 가져가면 이 이름이 어디에 쓰이는지도 볼게요.
+
+[스피어 쪽에 이미 설정된 name 값도 짧게 보여준다.]
+
+스피어 쪽은 같은 방식으로 sphere라고 이름을 넣어 뒀습니다.
+6. Material SOP, Merge, OUT Null
+[박스 쪽에 Material SOP를 연결한다.]
+
+이제 박스에 머티리얼을 하나 붙여 볼게요. 밖에 미리 만들어 둔 머티리얼을 사용하겠습니다. Tab을 누르고 Material 노드를 만든 다음, 여기 머티리얼 칸에 /obj/matnet1/principledshader_box를 지정할게요. 이건 후디니에서 미리 만들어 둔 머티리얼 노드의 경로입니다.
+
+[구와 박스가 연결된 Merge를 보여준다.]
+
+이제 구랑 박스를 같이 보려면 어떻게 하면 될까요? 두 쪽을 Merge에 연결하고, 그 아래에 OUT Null을 두겠습니다. Null은 들어온 결과를 그대로 전달해요. 이렇게 끝에 하나 두면 나중에 다른 곳에서 가져올 때 어느 노드가 최종 결과인지 찾기 쉽습니다.
+
+[스피어 쪽, 박스 쪽, OUT Null 순서로 Display Flag를 옮긴다.]
+
+스피어 쪽에 파란 플래그를 켜면 스피어만 보이고, 박스 쪽에 켜면 박스만 보이죠? 이제 OUT Null에 켜면 Merge에서 합쳐진 두 개가 같이 보입니다.
+
+여기까지가 SOP에서 준비한 결과예요. 이제 Solaris로 넘어가서, SOP Import의 SOP Path에 이 OUT Null을 직접 지정해 볼게요.
+7. Stage에서 프림과 경로 보기
+[/stage로 이동하고 SOP Import에 OUT Null을 지정한다.]
+
+아까 SOP에서 박스랑 스피어를 Merge하고 OUT Null로 정리했죠? 지금은 SOP Import로 그 결과를 Stage에 가져온 상태입니다.
+
+왼쪽에 보이는 창은 Scene Graph Tree예요. USD 씬에 어떤 항목이 있고, 서로 어떤 계층으로 정리되어 있는지 보여줍니다. USD에서는 이렇게 **씬을 구성하는 항목 하나하나를 프림(Prim)**이라고 불러요.
+
+[트리에서 sopimport1을 펼친다.]
+
+지금 sopimport1 아래에 box랑 sphere가 따로 보이죠? 옆에 타입을 보면 부모인 sopimport1은 Xform, 박스랑 스피어는 Mesh라고 나옵니다. 여기서 Xform은 두 Mesh를 아래에 두는 부모 프림이고, Mesh는 실제 형상 데이터를 담는 프림이에요.
+
+아까도 Primitive라는 말을 썼죠? SOP에서 박스의 폴리곤 Primitive는 면 하나씩, 그래서 6개였어요. 여기 Stage에서는 이름이 box인 면들이 모여서 박스 전체가 Mesh 프림 하나로 보입니다. 스피어도 sphere라는 Mesh 프림 하나로 들어와 있고요.
+
+[sphere를 클릭하고 오른쪽 Scene Graph Details를 가리킨다.]
+
+이제 sphere를 클릭해 볼게요. 오른쪽 Scene Graph Details 위에 /sopimport1/sphere라고 나오죠? 이렇게 씬 안에서 프림을 찾아가는 주소를 프림 경로, 영어로 Prim Path라고 부릅니다. 지금은 sopimport1 아래에 있는 sphere를 가리키고 있어요. 아래로 보면 선택한 프림의 트랜스폼이나 머티리얼 연결 상태도 확인할 수 있습니다.
+
+나중에 Solaris에서 머티리얼을 어사인할 때는 이 주소로 어느 프림에 붙일지 정해요. Clarisse를 써보신 분들은 Shading Layer에서 적용할 대상을 정하고 머티리얼을 연결했던 흐름을 떠올리시면 됩니다.
+8. 박스 위치를 바꿔 보고 마무리
+[Scene Graph Tree에서 box의 경로를 먼저 보여준다.]
+
+마지막으로 박스를 한 번 더 옮겨 볼게요. 지금 박스의 주소는 /sopimport1/box입니다. SOP로 돌아가서 박스 쪽 Transform의 Translate X만 조금 더 바꾸겠습니다.
+
+[값을 바꾸고 /stage로 돌아온다.]
+
+다시 Stage로 와 보니까 박스가 옮겨졌죠? 왼쪽 트리에서 박스의 주소도 같이 볼게요. 위치는 바뀌었고, 주소는 /sopimport1/box 그대로입니다. SOP Import가 우리가 지정한 OUT Null의 결과를 가져오기 때문에, 앞쪽에서 바꾼 박스 위치도 여기서 확인할 수 있어요.
+
+오늘은 후디니 안에서 만든 구랑 박스를 가지고 SOP에서 형상을 만들고, Stage에서 USD 프림으로 확인하는 과정까지 실습했습니다. 다음 시간에는 마야에서 만든 모델을 가져와서 Solaris에서 어떻게 보이는지 같이 확인해 보겠습니다.

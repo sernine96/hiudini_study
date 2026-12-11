@@ -1,0 +1,42 @@
+usd 와 우리 어셋 제작할때 방향 tag 잡기
+
+대전제 :
+maya usd는X
+model은 마야에서 제작해서 export abc를한다.
+
+
+1번 maya에서 abc export 하고 후디니에서 abc를가져와서 솔라리스에서 불러와 세팅하는 여러가지방법
+
+
+2번 불러온 데이터에 subdivision 넣기 (렌더로확인)
+
+
+3번 불러온 데이터에 lookdev 하기
+
+3-1  mltx 에 불러와서 fileimge 연결
+3-2 normal 과 dis 설정 (체크)
+
+
+
+4번 렌더셋팅 
+
+
+5번 usd로 뽑기
+
+
+5-1 usd로 뽑을때 sublayer로 뽑고 하나의 usd로 제작한다.
+
+
+
+
+
+
+
+
+usd왜쓰는대?
+비파괴적
+절차형
+
+이게다 무슨뜻인데?
+prim primitive propotye
+

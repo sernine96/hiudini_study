@@ -1,0 +1,18 @@
+{
+  "source_sha256": "0fd9beb26b7761ec0f4031cfdb73e8433b3dd5b2efbdb827e73c8c3f95b1e95c",
+  "source_cues": 5078,
+  "translation_groups": 1068,
+  "manual_corrected_groups": 129,
+  "readable_cues": 2177,
+  "source_timing_cues": 5078,
+  "source_cue_coverage": "5078/5078",
+  "readable_overlaps": 0,
+  "source_timing_preserved": true,
+  "noise_forbidden_translations": 0,
+  "readable_max_lines": 2,
+  "min_readable_duration_seconds": 2.077,
+  "source_end": "02:48:26,660",
+  "audio_video_checked": false,
+  "translation_method": "Local MarianMT automatic translation, glossary normalization, selected manual corrections",
+  "complete_manual_review": false
+}

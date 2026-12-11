@@ -1,0 +1,148 @@
+Day02 · Maya 모델을 Solaris로 가져오기
+1. 오프닝
+[Day02 제목 슬라이드를 띄운다.]
+
+안녕하세요. 오늘은 여덟 번의 스터디 중 두 번째 시간인 Model Import입니다.
+
+지난 시간에는 후디니에서 구랑 박스를 만들고, 각각 이름을 넣어서 Solaris로 가져갔죠? sop에서 지정한 uv와 name 을 지정한뒤 Stage로 넘어가니까 Scene Graph Tree에서 box랑 sphere를 따로 볼 수 있었어요.
+
+
+오늘은 마야에서 만들어 둔 모델을 가져와서 같은 흐름으로 작업해 볼게요. 후디니에서 파일을 열고, 모델의 파츠랑 UV가 들어왔는지 확인한 다음, Solaris에서 씬 구조를 살펴보겠습니다.
+
+
+
+2. 오늘 사용할 가져오기 방식
+[/obj를 가리키고 Geometry 노드 안으로 들어간다.]
+
+마야에서 만든 모델을 Solaris로 가져오는 방법은 여러 가지가 있어요. 오늘은 그중에서 /obj의 Geometry 노드 안에서 모델을 먼저 열어 보고, /stage에서 SOP Import로 가져오는 방식부터 해볼게요.
+
+지난 시간에 후디니에서 만든 구랑 박스를 SOP에서 확인하고 Stage로 넘겼잖아요. 오늘은 그 자리에 마야에서 내보낸 파일이 들어간다고 생각하시면 돼요.
+
+
+
+3. 파일 불러오기와 Unpack
+[마야에서 내보낸 신발 모델의 .abc 파일과 .fbx 파일을 보여준다.]
+
+오늘은 마야에서 만든 같은 신발 모델을 두 가지 파일 형식으로 가져와 볼 거예요. 하나는 Alembic, .abc 파일이고, 하나는 FBX, .fbx 파일입니다.
+
+geomatry 에서 alembic 노드를 만들어볼까요?
+저는 이번에는 의원님에서 제작된 구두를 가져와봤습니다! fbx도 따로 뽑아서 가져와봤습니다.
+알렘빅 파일을 가져올때는 alembvic 노드를 사용하고 fbx가져올떄는 file이라는 노드를 사용합니다.
+
+Alembic은 모델의 형태나 움직임을 캐시로 넘길 때 많이 써요. 예를 들어 마야에서 캐릭터 애니메이션을 끝내고, 프레임마다 변하는 캐릭터의 모양을 후디니로 가져올 때 쓸 수 있어요. 오늘처럼 움직임이 없는 모델도 담을 수 있고요.
+
+FBX는 모델이나 씬 데이터를 다른 프로그램으로 옮길 때 많이 써요. 메시랑 UV도 담을 수 있고, 내보내기 설정에 따라 오브젝트 계층이나 리그에 쓰는 스켈레톤, 애니메이션도 함께 담을 수 있습니다.
+FBX와 ABC를 불러와서 비교하기
+
+
+[Geometry 안에서 FBX와 ABC를 불러온다. 각 노드의 Display Flag를 번갈아 켜고, Geometry Spreadsheet의 Primitives 탭을 비교한다.]
+
+두 파일을 열어볼게요. 뷰포트에서는 둘 다 같은 신발로 보이죠? 그럼 지난 시간에 박스의 면을 봤던 Primitives 탭을 열어볼게요.
+
+지금 FBX 쪽은 폴리곤 면 하나가 표에서 한 줄로 나와요. 그런데 ABC 쪽은 Packed 상태, 그러니까 지오메트리가 묶인 단위로 들어와 있어서 표의 한 줄이 면 하나가 아니라 묶음 하나를 보여줍니다.
+ABC에 Unpack 연결하기
+[Alembic SOP 뒤에 Unpack을 연결한다. Alembic과 Unpack을 번갈아 선택해 Primitives 탭을 비교한다.]
+
+오늘은 신발의 면이랑 UV를 직접 확인할 거라서, ABC 쪽에 Unpack을 연결해 볼게요.
+
+뷰포트에서 신발 모양은 거의 같죠? 그런데 표를 보면 이제 폴리곤 면이 한 줄씩 나와요. 지난 시간에 박스의 면을 여섯 줄로 봤던 것과 같은 상태예요. 파일을 가져왔을 때 처음부터 면이 이렇게 보이면, 바로 속성을 확인하시면 됩니다.
+
+뷰포트에서 점과 노멀 보기
+
+[Unpack에 Display Flag를 켜고 신발 한 짝을 확대한다. Scene View 오른쪽의 Display Toolbar를 가리킨다.]
+
+이번에는 표에서 본 점과 면을 뷰포트에서도 확인해 볼게요. 오른쪽에 아이콘이 세로로 쭉 있죠? 여기서 점이나 노멀을 표시할 수 있어요.
+
+[점 표시를 켜고 신발 앞코나 밑창을 가리킨다.]
+
+먼저 점 표시를 켜볼게요. 신발 표면에 점들이 보이죠? 지난 시간에 Geometry Spreadsheet에서 봤던 P가 각 점의 위치였어요. 지금은 그 점이 신발의 어디에 있는지 화면에서 보고 있는 거예요.
+
+[포인트 노멀 표시를 켠다. 잠시 보여준 뒤 끄고 면 노멀 표시를 켠다.]
+
+이번에는 포인트 노멀을 켜볼게요. 점에서 짧게 뻗어 나오는 선이 보이죠? 이 선이 각 점의 노멀 방향을 보여줘요. 노멀은 나중에 라이트를 비췄을 때 표면이 어떻게 보이는지에도 영향을 줍니다.
+
+이제 면 노멀로 바꿔볼게요. 이번에는 선이 면마다 하나씩 나오죠? 밑창 쪽을 보면 각 면이 어느 방향을 향하는지 볼 수 있어요.
+
+[점과 노멀 표시를 끄고 Geometry Spreadsheet로 돌아간다.]
+
+자, 이제 밑창처럼 구분하기 쉬운 파츠 하나를 골라볼게요. 지난 시간에 박스 면 여섯 줄에 box라는 이름을 넣었던 거 기억나시죠? 이번에는 가져온 모델에 이름과 경로, UV가 어떻게 들어와 있는지 표에서 먼저 찾아보겠습니다.
+
+
+
+4. Geometry Spreadsheet에서 name, path, uv 확인하기
+
+
+[Unpack 뒤의 Primitives 탭에서 가져온 속성을 확인한다.]
+
+지난 시간에 박스에 Name 노드를 붙이고 box라고 써줬던 거 기억나시죠? 박스 면 여섯 줄에 전부 box가 들어갔었어요.
+
+오늘은 파일에서 들어온 값을 먼저 읽어볼게요. 여기 name이 있으면 파츠 이름을 보고, path가 있으면 상위 계층까지 포함해서 파츠가 어떻게 구분되어 있는지 볼 수 있어요. 같은 파츠의 면을 몇 줄 보면 값이 반복되죠? 다른 파츠 쪽으로 가면 어떤 값으로 바뀌는지도 확인해 볼게요.
+
+[Vertices 탭으로 바꾸고 uv 열을 찾는다.]
+
+그다음에 UV는 어디에서 봤었죠? 지난 시간에 uv를 Vertex에 저장해서 Vertices 탭에서 봤어요. 이번에도 여기서 uv 열을 찾아서, 마야에서 작업한 UV 좌표가 모델과 함께 들어왔는지 확인하겠습니다.
+
+[필요하면 UV 뷰에서 해당 파츠의 UV 모양을 보여준다.]
+5. Stage에서 계층, Mesh, UV 다시 확인하기
+[확인한 SOP 결과를 OUT Null에 연결하고, /stage에서 SOP Import의 SOP Path에 지정한다.]
+
+이제 지난 시간처럼 OUT Null을 만들어 두고, Solaris에서 SOP Import로 가져오겠습니다. 여기서부터는 계층 → Mesh → UV 순서로 볼게요.
+1. 계층
+   [Scene Graph Tree에서 모델의 상위 프림을 펼친다.]
+   “아까 표에서 봤던 path를 떠올려 볼게요. 이쪽에서는 가져온 모델이 어떤 부모 아래에 있고, 그 안에서 파츠가 어떻게 나뉘었는지 트리로 볼 수 있어요. 우리가 보고 있던 파츠가 여기서 어디에 있는지 찾아볼까요?”
+2. Mesh
+   [파츠 하나를 선택하고 타입과 Prim Path를 가리킨다.]
+   “여기 파츠를 하나 선택해 보니까 타입이 Mesh로 나오죠? 아까 SOP에서는 이 파츠에 속한 면을 여러 줄로 봤고, 여기서는 그 면들을 담은 Mesh 프림을 선택한 거예요. 오른쪽 위에 보이는 주소가 이 파츠의 Prim Path입니다.”
+3. UV
+   [같은 Mesh를 선택한 상태로 Scene Graph Details에서 primvars를 확인한다.]
+   “마지막으로 아까 표에서 확인한 UV가 Stage에도 들어왔는지 볼게요. 선택한 Mesh의 Scene Graph Details에서 primvars:uv를 찾아보겠습니다. SOP Import에서 Translate UV Attribute to ST를 켠 경우에는 primvars:st라는 이름으로 확인하시면 돼요.”
+
+5. SOP Import로 가져와서 계층, Mesh, UV 확인하기
+PPT 8장 · SOP Import와 프림 계층
+[/stage에서 SOP Import를 만들고, SOP Path에 /obj에서 준비한 신발의 OUT Null을 지정한다.]
+
+이제 아까 확인한 신발을 Solaris로 가져와 볼게요. SOP Path에는 어느 SOP 노드의 결과를 가져올지 넣습니다. 아까 지오메트리 맨 끝에 만들어 둔 OUT Null을 여기서 지정할게요.
+
+[Import Path Prefix와 Path Attributes를 가리킨다.]
+
+그다음에는 신발이 Stage에서 어떤 주소로 들어오는지 볼게요. Import Path Prefix는 모델을 어느 상위 경로 아래에 둘지 정하는 옵션이에요. 그리고 Path Attributes는 그 주소를 만들 때 SOP의 어떤 속성을 읽을지 정해요. 기본 순서대로라면 아까 표에서 본 path를 먼저 보고, 값이 비어 있으면 name을 봅니다.
+
+이번 ABC에서 본 path는 맨 앞이 /로 시작하죠? 이렇게 절대 경로로 들어오면 기본 설정에서는 그 주소를 그대로 사용해요. 여기에 /shoe 같은 상위 경로를 한 번 더 붙이고 싶을 때는 Prefix Absolute Paths를 켜면 됩니다.
+
+[Scene Graph Tree에서 ABC와 FBX 결과를 번갈아 보고, 같은 파츠를 찾는다.]
+
+이제 실제로 어디에 들어왔는지 왼쪽 Scene Graph Tree를 펼쳐볼게요. 이번 ABC는 Transform 아래에 Shape가 한 단계 더 있죠? FBX 쪽도 열어서 같은 파츠가 어디에 있는지 찾아볼게요. 계층이 조금 달라도, 아까 표에서 봤던 이름이나 경로를 단서로 같은 파츠를 찾을 수 있어요.
+
+[밑창의 Mesh 프림을 선택하고 타입과 Prim Path를 가리킨다.]
+
+여기 밑창을 선택해 보면 타입이 Mesh로 나와요. 아까 SOP에서는 밑창을 이루는 면들이 표에 여러 줄로 나왔죠? Stage에서는 그 면들을 담고 있는 Mesh 프림 하나를 보고 있는 거예요. 오른쪽 위에 보이는 주소가 이 밑창의 Prim Path입니다.
+PPT 9장 · UV는 어디에 있을까?
+[같은 Mesh를 선택한 상태로 Scene Graph Details에서 UV 항목을 찾는다.]
+
+마지막으로 밑창의 UV도 들어왔는지 볼게요. 아까는 Geometry Spreadsheet의 Vertices 탭에서 uv를 봤죠? 여기서는 같은 Mesh를 선택한 채 Scene Graph Details를 보면 됩니다.
+
+여기서 UV는 가져오기 설정에 따라 primvars:uv나 primvars:st로 보일 수 있어요. Translate UV Attribute to ST를 켜면 SOP에서 봤던 uv가 Stage에서 primvars:st라는 이름으로 들어옵니다. 우리 실습 파일에서는 어떤 이름으로 들어왔는지 화면에서 확인해 볼게요.
+6. SOP Create 안에서 Object Merge로 가져오기
+PPT 10장 · 같은 신발을 가져오는 두 번째 방법
+[/stage에서 기존 SOP Import 옆에 SOP Create를 만들고, 더블클릭해서 안으로 들어간다.]
+
+아까 Maya 모델을 Solaris로 가져오는 방법이 여러 가지라고 했죠? 방금은 SOP Import의 SOP Path에 OUT Null을 직접 넣어봤어요. 이번에는 SOP Create 안으로 들어가서 Object Merge로 같은 신발을 가져와 볼게요.
+
+[내부에서 Object Merge를 만들고, Object 1에 /obj의 신발 OUT Null 경로를 넣는다.]
+
+SOP Create 안으로 들어오니까 여기서도 SOP 노드를 만들 수 있죠? Object Merge를 하나 만들고, 여기 Object 1에 아까 /obj에서 만들어 둔 신발의 OUT Null 경로를 넣어볼게요. 이 칸은 어느 노드의 지오메트리를 이 네트워크 안으로 가져올지 정하는 곳이에요.
+
+[Object Merge → Null 순서로 연결하고, 내부 Null에 Display Flag를 켠다.]
+
+이제 Object Merge 아래에 Null을 하나 연결할게요. 앞에 있는 OUT Null은 /obj에서 가져올 원본이고, 지금 연결한 Null은 SOP Create 안에서 내보낼 결과예요. 안쪽 Null에 파란 Display Flag를 켜둘게요.
+
+지금은 Object Merge에서 받아온 신발을 그대로 넘기고 있어요. 예를 들어 이 안에서 신발 위치를 바꾸고 싶다면, Object Merge와 Null 사이에 Transform을 넣으면 됩니다. 그러면 안쪽에서 바꾼 결과를 Stage에서 볼 수 있어요.
+
+[/stage로 돌아가 SOP Create에 Display Flag를 켠다. 같은 밑창 Mesh를 찾는다.]
+
+다시 Stage로 올라오니까 신발이 보이죠? 아까 확인했던 밑창을 여기서도 찾아볼게요. Scene Graph Tree에서는 Mesh와 Prim Path를, Scene Graph Details에서는 UV를 확인하시면 됩니다.
+7. 마무리
+PPT 11장 · Lookdev로 넘길 준비
+오늘은 Maya에서 만든 신발을 가져와서, SOP에서는 면과 이름, 경로, UV를 확인했어요. Stage에서는 SOP Import와 SOP Create 안의 Object Merge 두 가지 방식으로 가져와 보고, 같은 파츠가 어떤 Mesh와 경로로 들어오는지 봤습니다.
+
+다음 시간에는 오늘 찾아본 Mesh의 Prim Path를 사용해서, 원하는 파츠에 머티리얼을 붙여보겠습니다.
