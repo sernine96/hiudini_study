@@ -1,0 +1,37 @@
+#usda 1.0
+(
+    defaultPrim = "wooden_bench"
+    framesPerSecond = 24
+    metersPerUnit = 0.01
+    timeCodesPerSecond = 24
+    upAxis = "Y"
+)
+
+def Xform "wooden_bench" (
+    prepend apiSchemas = ["GeomModelAPI", "AssetPreviewsAPI"]
+    assetInfo = {
+        asset identifier = @./wooden_bench_wjfjahl.usd@
+        string name = "wooden_bench_wjfjahl"
+        dictionary previews = {
+            dictionary thumbnails = {
+                dictionary default = {
+                    asset defaultImage = @./thumbnail.png@
+                }
+            }
+        }
+    }
+    prepend inherits = </__class__/wooden_bench>
+    kind = "component"
+    prepend payload = @./payload.usdc@
+)
+{
+    float3[] extentsHint = [(-76.05865, -0.040201843, -15.922743), (75.89749, 58.90261, 15.322709)]
+}
+
+class "__class__"
+{
+    class "wooden_bench"
+    {
+    }
+}
+
